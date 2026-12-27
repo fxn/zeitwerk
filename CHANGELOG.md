@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2.8.4
+
+* Bug fix: `Zeitwerk::Loader#cpath_expected_at` was not returning `nil` for paths under an ignored root directory. Now it does.
+
+* Subdirectories may violate conventions by mapping to an already defined constant that does not store a namespace (class or module object). That error condition raised an internal exception, and now it raises a more controlled and informative one.
+
+* Documentation and performance improvements.
+
 ## 2.8.3 (1 Aug 2026)
 
 * 2.8.0 introduced a regression: Collapsed directories that were also configured as eager load exclusions were eager loaded. The exclusion was not honored. This has been fixed.
