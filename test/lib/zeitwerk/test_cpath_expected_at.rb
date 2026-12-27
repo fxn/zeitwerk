@@ -77,6 +77,14 @@ class TestCpathExpectedAtNil < LoaderTest
     end
   end
 
+  test 'returns nil if the argument lives in an ignored root directory' do
+    with_setup([['ignored/n/x.rb']], dirs: %w(ignored)) do
+      assert_nil loader.cpath_expected_at('ignored')
+      assert_nil loader.cpath_expected_at('ignored/n')
+      assert_nil loader.cpath_expected_at('ignored/n/x.rb')
+    end
+  end
+
   test 'returns nil if an ancestor is a hidden directory' do
     with_setup([['.foo/x.rb']]) do
       assert_nil loader.cpath_expected_at('.foo/x.rb')
