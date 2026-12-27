@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## 2.8.4
+## 2.8.4 (27 Dec 2026)
 
 * Bug fix: `Zeitwerk::Loader#cpath_expected_at` was not returning `nil` for paths under an ignored root directory. Now it does.
 
