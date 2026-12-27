@@ -312,8 +312,8 @@ module Zeitwerk
       root_namespace = nil
 
       @fs.walk_up(walk_up_from) do |dir|
-        break if root_namespace = roots[dir]
         return if ignored_path?(dir)
+        break if root_namespace = roots[dir]
 
         basename = File.basename(dir)
         return if @fs.hidden?(basename)
