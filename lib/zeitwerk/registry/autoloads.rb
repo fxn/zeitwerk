@@ -12,7 +12,7 @@ module Zeitwerk::Registry
       @autoloads[abspath] = loader
     end
 
-    #: (String) -> Zeitwerk::Loader?
+    #: (String | Pathname) -> Zeitwerk::Loader?
     def registered?(path)
       @autoloads[path]
     end
