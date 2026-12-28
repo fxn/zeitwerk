@@ -659,7 +659,7 @@ module Zeitwerk
       end
     end
 
-    #: (String, top, String) -> void
+    #: (Zeitwerk::Cref, top, String) -> void
     private def run_on_unload_callbacks(cref, value, abspath)
       # Order matters. If present, run the most specific one.
       on_unload_callbacks[cref.path]&.each { |c| c.call(value, abspath) }

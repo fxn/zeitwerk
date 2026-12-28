@@ -353,7 +353,7 @@ module Zeitwerk::Loader::Config
     ignored_paths.member?(abspath)
   end
 
-  #: () -> Array[String]
+  #: () -> Hash[String, Module]
   private def actual_roots
     roots.reject do |root_dir, _root_namespace|
       !@fs.dir?(root_dir) || ignored_path?(root_dir)
@@ -388,12 +388,12 @@ module Zeitwerk::Loader::Config
     false
   end
 
-  #: (String | Pathname | Array[String | Pathname]) -> Array[String]
+  #: (Array[String | Pathname | Array[String | Pathname]]) -> Array[String]
   private def expand_paths(paths)
     paths.flatten.map! { |path| File.expand_path(path) }
   end
 
-  #: (Array[String]) -> Array[String]
+  #: (Array[String] | Set[String]) -> Array[String]
   private def expand_glob_patterns(glob_patterns)
     # Note that Dir.glob works with regular file names just fine. That is,
     # glob patterns technically need no wildcards.

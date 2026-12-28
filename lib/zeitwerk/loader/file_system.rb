@@ -147,7 +147,7 @@ class Zeitwerk::Loader::FileSystem # :nodoc:
   end
 
   #: (String) { (String, String, Symbol) -> void } -> void
-  #: (String) -> [[String, String, Symbol]]
+  #: (String) -> Array[[String, String, Symbol]]
   def relevant_dir_entries(dir)
     return enum_for(__method__, dir).to_a unless block_given?
 
