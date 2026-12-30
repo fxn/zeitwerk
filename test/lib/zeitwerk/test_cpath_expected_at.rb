@@ -85,6 +85,14 @@ class TestCpathExpectedAtNil < LoaderTest
     end
   end
 
+  test 'returns nil if the argument is a directory with no Ruby files' do
+    with_setup([['x.rb', 'X = 1'], ['only_text/readme.txt', nil]]) do
+      Dir.mkdir('empty')
+      assert_nil loader.cpath_expected_at('empty')
+      assert_nil loader.cpath_expected_at('only_text')
+    end
+  end
+
   test 'returns nil if an ancestor is a hidden directory' do
     with_setup([['.foo/x.rb']]) do
       assert_nil loader.cpath_expected_at('.foo/x.rb')

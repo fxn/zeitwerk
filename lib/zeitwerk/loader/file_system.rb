@@ -126,8 +126,6 @@ class Zeitwerk::Loader::FileSystem # :nodoc:
     basename.start_with?('.')
   end
 
-  private
-
   # Looks for a Ruby file using breadth-first search. This type of search is
   # important to list as less directories as possible and return fast in the
   # common case in which there are Ruby files in the passed directory.
@@ -145,6 +143,8 @@ class Zeitwerk::Loader::FileSystem # :nodoc:
 
     false
   end
+
+  private
 
   #: (String) { (String, String, Symbol) -> void } -> void
   #: (String) -> Array[[String, String, Symbol]]
