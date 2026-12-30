@@ -310,10 +310,14 @@ module Zeitwerk
       end
 
       root_namespace = nil
+      root_dir = nil
 
       @fs.walk_up(walk_up_from) do |dir|
         return if ignored_path?(dir)
-        break if root_namespace = roots[dir]
+        if root_namespace = roots[dir]
+          root_dir = dir
+          break
+        end
 
         basename = File.basename(dir)
         return if @fs.hidden?(basename)
@@ -322,6 +326,12 @@ module Zeitwerk
       end
 
       return unless root_namespace
+
+      # Directories with no Ruby files are not managed, they do not
+      # represent namespaces. The root directory itself is an exception.
+      if ftype == :directory && abspath != root_dir && !@fs.has_at_least_one_ruby_file?(abspath)
+        return
+      end
 
       if paths.empty?
         real_mod_name(root_namespace)
