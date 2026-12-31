@@ -4,6 +4,7 @@ module Zeitwerk
   class GemInflector < Inflector
     #: (String) -> void
     def initialize(root_file)
+      root_file     = File.expand_path(root_file)
       namespace     = File.basename(root_file, '.rb')
       root_dir      = File.dirname(root_file)
       @version_file = File.join(root_dir, namespace, 'version.rb')

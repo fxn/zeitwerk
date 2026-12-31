@@ -264,6 +264,20 @@ class TestForGem < LoaderTest
     end
   end
 
+  test 'version inflection works when the root file is loaded by a relative path' do
+    files = [
+      MY_GEM,
+      ['lib/my_gem/version.rb', "MyGem::VERSION = '1.2.3'"]
+    ]
+    with_files(files) do
+      _out, err = capture_io do
+        load 'lib/my_gem.rb'
+      end
+      assert_equal '', err
+      assert_equal '1.2.3', MyGem::VERSION
+    end
+  end
+
   test 'version inflection works with a symlinked lib' do
     files = [
       MY_GEM,

@@ -75,7 +75,7 @@ module Zeitwerk
       # @private
       #: (String, namespace: Module, warn_on_extra_files: boolish) -> Zeitwerk::Loader
       def loader_for_gem(root_file, namespace:, warn_on_extra_files:)
-        gem_loaders_by_root_file[root_file] ||= GemLoader.__new(root_file, namespace: namespace, warn_on_extra_files: warn_on_extra_files)
+        gem_loaders_by_root_file[File.expand_path(root_file)] ||= GemLoader.__new(root_file, namespace: namespace, warn_on_extra_files: warn_on_extra_files)
       end
     end
 

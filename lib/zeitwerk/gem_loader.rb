@@ -24,7 +24,7 @@ module Zeitwerk
 
       @inflector           = GemInflector.new(root_file)
       @root_file           = File.expand_path(root_file)
-      @root_dir            = File.dirname(root_file)
+      @root_dir            = File.dirname(@root_file)
       @warn_on_extra_files = warn_on_extra_files
 
       push_dir(@root_dir, namespace: namespace)
